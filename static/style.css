@@ -1,0 +1,347 @@
+/* =========================
+   GLOBAL RESET & VARIABLES
+========================= */
+
+:root {
+    --primary: #2f855a;
+    --primary-dark: #276749;
+    --danger: #e11d48;
+    --bg-gradient: linear-gradient(135deg, #0f172a, #020617);
+    --card-bg: #ffffff;
+    --text-dark: #1f2933;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* =========================
+   COMMON LAYOUT
+========================= */
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   CARD COMPONENT
+========================= */
+
+.card {
+    background: var(--card-bg);
+    padding: 32px;
+    width: 360px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.card.wide {
+    width: 650px;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h2 {
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button,
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn.small {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+.danger {
+    background: var(--danger);
+}
+
+.danger:hover {
+    background: #be123c;
+}
+
+/* =========================
+   DASHBOARD STATS
+========================= */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+}
+
+.stat {
+    background: #f0fdf4;
+    width: 30%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+tr:hover {
+    background: #f9fafb;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.status.pending {
+    background: #f59e0b;
+}
+
+.status.approved {
+    background: #16a34a;
+}
+
+/* =========================
+   ADMIN ACTIONS
+========================= */
+
+.admin-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.admin-actions a {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.admin-actions a.logout {
+    background: var(--danger);
+}
+
+/* =========================
+   EMPTY STATES
+========================= */
+
+.empty {
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 18px 0;
+}
+/* ===== ADMIN DASHBOARD FIX ===== */
+
+.admin-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wide-card {
+    width: 650px;
+}
+
+/* Stats row */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat {
+    flex: 1;
+    background: #ecfdf5;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #065f46;
+}
+
+/* Admin action buttons in straight line */
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.admin-actions a {
+    flex: 1;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2f855a;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.admin-actions a.logout {
+    background: #e11d48;
+}
+/* ===== LEAVE REQUEST FIX ===== */
+
+.table-container {
+    background: white;
+    width: 850px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.leave-card {
+    background: #f0fdf4;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-left: 5px solid #22c55e;
+}
+
+.leave-card strong {
+    color: #065f46;
+}
+/* ===== EMPLOYEE DASHBOARD FIX ===== */
+
+.employee-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.employee-page .card {
+    width: 360px;
+    padding: 35px;
+}
+
+.employee-page button {
+    margin: 12px 0;      /* 🔑 SPACE BETWEEN BUTTONS */
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 15px;
+}
+/* ===== LEAVE STATUS COLORS ===== */
+
+.status.rejected {
+    background: #ef4444;
+    color: white;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.danger:hover {
+    background: #b91c1c;
+}

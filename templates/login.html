@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Dayflow HRMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Dayflow HRMS</h2>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form method="post">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="subtitle">
+        Don’t have an account?
+        <a href="/signup">Create one</a>
+    </p>
+</div>
+
+</body>
+</html>

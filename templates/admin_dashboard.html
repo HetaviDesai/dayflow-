@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard | Dayflow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+
+<div class="card wide-card">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Human Resource Management Panel</p>
+
+    <div class="stats">
+        <div class="stat">
+            Employees<br>
+            <strong>{{ records|length }}</strong>
+        </div>
+        <div class="stat">
+            Leave Requests<br>
+            <a href="/view_leaves">View</a>
+        </div>
+        <div class="stat">
+            Payroll<br>
+            <a href="/add_payroll">Manage</a>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="admin-actions">
+        <a href="/employees">Employees</a>
+        <a href="/view_leaves">Leave Requests</a>
+        <a href="/add_payroll">Payroll</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <div class="info-box" style="margin-top:20px;">
+        Welcome to <b>Dayflow HRMS</b>.  
+        Use the buttons above to manage employees, approve leaves, and handle payroll.
+    </div>
+</div>
+
+</body>
+</html>

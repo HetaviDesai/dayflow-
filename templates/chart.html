@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body style="
+    background: linear-gradient(135deg, #020617, #0f172a);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+">
+
+<div style="
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    width:650px;
+    text-align:center;
+">
+    <h2>Attendance Overview</h2>
+    <p style="color:#555;">Daily attendance record</p>
+
+    <canvas id="attendanceChart" height="120"></canvas>
+
+    <br>
+    <button onclick="location.href='/employee/{{ email }}'">
+        Back to Dashboard
+    </button>
+</div>
+
+<script>
+const labels = {{ dates | tojson }};
+const dataValues = {{ counts | tojson }};
+
+console.log("Dates:", labels);
+console.log("Counts:", dataValues);
+
+const ctx = document.getElementById('attendanceChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Days Present',
+            data: dataValues,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

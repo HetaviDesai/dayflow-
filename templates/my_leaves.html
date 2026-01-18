@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Leave History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="employee-page">
+
+<div class="card wide-card">
+    <h2>My Leave History</h2>
+
+    {% if leaves %}
+    <table class="leave-table">
+        <tr>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>
+                {% if leave.status == 'Approved' %}
+                    <span class="status approved">Approved</span>
+                {% elif leave.status == 'Rejected' %}
+                    <span class="status rejected">Rejected</span>
+                {% else %}
+                    <span class="status pending">Pending</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p class="empty">You haven’t applied for any leaves yet.</p>
+    {% endif %}
+
+    <br>
+    <button onclick="location.href='/employee/{{ email }}'">
+        Back to Dashboard
+    </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave Requests | Dayflow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-page">
+
+<div class="table-container">
+    <h2 class="table-title">Leave Requests</h2>
+    <p class="subtitle" style="text-align:center;">
+        Review, approve, or reject employee leave requests
+    </p>
+
+    {% if leaves %}
+        {% for leave in leaves %}
+        <div class="leave-card">
+            <p><strong>Email:</strong> {{ leave.user_email }}</p>
+            <p><strong>Reason:</strong> {{ leave.reason }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if leave.status == 'Approved' %}
+                    <span class="status approved">Approved</span>
+                {% elif leave.status == 'Rejected' %}
+                    <span class="status rejected">Rejected</span>
+                {% else %}
+                    <span class="status pending">Pending</span>
+                {% endif %}
+            </p>
+
+            {% if leave.status == 'Pending' %}
+                <div style="margin-top:10px;">
+                    <a href="/approve_leave/{{ leave.id }}" class="btn small success">
+                        Approve
+                    </a>
+                    <a href="/reject_leave/{{ leave.id }}" class="btn small danger">
+                        Reject
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-data">No leave requests available.</p>
+    {% endif %}
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/admin" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

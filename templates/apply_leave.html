@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Leave</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="employee-page">
+
+<div class="card">
+    <h2>Apply Leave</h2>
+
+    <form method="POST">
+        <textarea name="reason" placeholder="Enter reason" required></textarea>
+        <button class="success">Submit</button>
+    </form>
+
+    <button onclick="location.href='/employee/{{ email }}'">
+        Back to Dashboard
+    </button>
+</div>
+
+</body>
+</html>

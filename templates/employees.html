@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees | Dayflow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card wide">
+    <h2>Employees</h2>
+    <p class="subtitle">Registered Employees</p>
+
+    {% if users %}
+    <table>
+        <tr>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p class="empty">No employees found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/admin" class="btn">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

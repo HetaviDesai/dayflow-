@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="employee-page">
+
+<div class="card">
+    <h2>Employee Dashboard</h2>
+    <p class="welcome-text">Welcome {{ email }}</p>
+
+    <button onclick="location.href='/mark_attendance/{{ email }}'">
+        Mark Attendance
+    </button>
+
+    <button onclick="location.href='/apply_leave/{{ email }}'">
+        Apply Leave
+    </button>
+
+    <button onclick="location.href='/my_leaves/{{ email }}'">
+        My Leaves
+    </button>
+
+    <button onclick="location.href='/payroll/{{ email }}'">
+        Payroll
+    </button>
+
+    <button onclick="location.href='/attendance_chart/{{ email }}'">
+        Attendance Chart
+    </button>
+
+    <button class="danger" onclick="location.href='/logout'">
+        Logout
+    </button>
+</div>
+
+</body>
+</html>
